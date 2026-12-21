@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XRPL Issuer Risk Checker — free, live, read-only</title>
+<meta name="description" content="Free live checker for any XRP Ledger token issuer: freeze, clawback, RequireAuth, DefaultRipple, blackhole status, domain and XRP balance, plus a daily XRPL AMM pool snapshot.">
+<style>
+:root{--bg:#0b1020;--card:#131a2e;--line:#24304f;--text:#e8ecf7;--muted:#9aa6c3;--accent:#3dd6c6;--low:#3ecf8e;--med:#f5b942;--high:#f25f5c}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.8rem;margin:.2em 0}h2{font-size:1.2rem;margin:0 0 12px}
+.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}input{flex:1 1 320px;min-width:0;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:#0a0f1d;color:var(--text);font:inherit}
+button{padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#1b2542;color:var(--text);font:inherit;cursor:pointer}
+button.primary{background:var(--accent);color:#06201d;border-color:var(--accent);font-weight:600}
+.presets{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}.presets button{font-size:.9rem;padding:6px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px}
+.kv{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.kv .k{font-size:.8rem;color:var(--muted)}.kv .v{font-weight:600;word-break:break-all}
+.on{color:var(--high)}.off{color:var(--low)}.warn{color:var(--med)}
+.badge{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.85rem}
+.badge.LOW{background:#123d2c;color:var(--low)}.badge.MEDIUM{background:#3d3012;color:var(--med)}.badge.HIGH{background:#3d1616;color:var(--high)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}.scroll{overflow-x:auto}
+code{background:#0a0f1d;border:1px solid var(--line);padding:2px 6px;border-radius:6px;font-size:.9em}
+pre{background:#0a0f1d;border:1px solid var(--line);padding:12px;border-radius:10px;overflow-x:auto}
+a{color:var(--accent)}ul{padding-left:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>XRPL Issuer Risk Checker</h1>
+  <p class="muted">Paste any XRP Ledger <b>mainnet</b> issuer address. The check reads live, public ledger data straight from your browser. Read-only: no wallet, no sign-in, nothing is ever signed or sent.</p>
+
+  <section class="card">
+    <h2>Check an issuer</h2>
+    <div class="row">
+      <input id="addr" placeholder="r… issuer address (e.g. rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De)" autocomplete="off" spellcheck="false" aria-label="XRPL issuer address">
+      <button class="primary" id="go">Check</button>
+    </div>
+    <div class="presets" id="presets"></div>
+    <div id="status" class="muted" style="margin-top:10px"></div>
+    <div id="result" hidden></div>
+  </section>
+
+  <section class="card">
+    <h2>Daily XRPL AMM pool snapshot</h2>
+    <div id="snapmeta" class="muted">Loading snapshot…</div>
+    <div class="scroll"><table id="pools" hidden><thead><tr><th>#</th><th>Pair</th><th>AMM account</th><th>Reserve (base)</th><th>Reserve (quote)</th><th>Est. TVL (USD)</th><th>Fee (bps)</th><th>Frozen</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>For developers and AI agents</h2>
+    <p>Get the free XRPL preview from the command line, or run it as an MCP server for Cursor, Claude Desktop or Windsurf:</p>
+    <pre>npx -y github:Hobie1Kenobi/xrpl-intel-mcp preview</pre>
+    <ul>
+      <li>CLI + MCP server: <a href="https://github.com/Hobie1Kenobi/xrpl-intel-mcp">github.com/Hobie1Kenobi/xrpl-intel-mcp</a></li>
+      <li>Daily dataset (JSON + CSV): <a href="https://github.com/Hobie1Kenobi/xrpl-mainnet-dataset">github.com/Hobie1Kenobi/xrpl-mainnet-dataset</a> · <a href="./data/latest.json">latest.json</a></li>
+      <li>Deeper paid data (pool rankings, depth/slippage, issuer risk) via the ASM XRPL Intelligence Feed: <a href="https://www.agentic-swarm-marketplace.com/xrpl-intel/">agentic-swarm-marketplace.com/xrpl-intel</a></li>
+    </ul>
+  </section>
+  <p class="muted" style="font-size:.85rem">Information only, not investment advice. The risk level is a simple heuristic of on-ledger settings and domain checks; it is not an endorsement or a guarantee.</p>
+</main>
+<script>
+(() => {
+  const RPCS = ["https://xrplcluster.com"];
+  const FLAGS = { lsfDefaultRipple: 0x00800000, lsfRequireAuth: 0x00040000, lsfGlobalFreeze: 0x00400000, lsfNoFreeze: 0x00200000, lsfDisableMaster: 0x00100000, lsfRequireDestTag: 0x00020000, lsfDepositAuth: 0x01000000, lsfAllowTrustLineClawback: 0x80000000 };
+  const BLACKHOLES = new Set(["rrrrrrrrrrrrrrrrrrrrrhoLvTp","rrrrrrrrrrrrrrrrrrrrBZbvji","rrrrrrrrrrrrrrrrrNAMEtxvNvQ","rrrrrrrrrrrrrrrrrrrn5RM1rHd"]);
+  const CLASSIC = /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/;
+  const PRESETS = [
+    ["RLUSD (Ripple)", "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De"],
+    ["Bitstamp", "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B"],
+    ["GateHub", "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq"],
+    ["Sologenic", "rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz"],
+    ["Coreum", "rcoreNywaoz2ZCQ8Lg2EbSLnGuRBmun6D"],
+  ];
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n, d = 2) => Number(n).toLocaleString("en-US", { maximumFractionDigits: d });
+
+  async function rpc(method, params) {
+    let last;
+    for (const url of RPCS) {
+      try {
+        const res = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ method, params: [params] }) });
+        const j = await res.json();
+        return j.result ?? j;
+      } catch (e) { last = e; }
+    }
+    try {
+      const res = await fetch("https://s1.ripple.com:51234/", { method: "POST", body: JSON.stringify({ method, params: [params] }) });
+      const j = await res.json(); return j.result ?? j;
+    } catch (e) { throw last || e; }
+  }
+  const decodeDomain = (h) => { if (!h) return ""; try { return new TextDecoder().decode(Uint8Array.from(h.match(/../g).map((x) => parseInt(x, 16)))); } catch { return ""; } };
+  const hostOf = (d) => d.replace(/^[a-zA-Z]+:\/\//, "").split("/")[0].trim().toLowerCase();
+
+  async function tomlCheck(host, issuer) {
+    if (!host || !/^[a-z0-9.-]{3,253}$/.test(host)) return null;
+    const url = "https://" + host + "/.well-known/xrp-ledger.toml";
+    try {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 7000);
+      const res = await fetch(url, { signal: ctl.signal }); clearTimeout(t);
+      if (!res.ok) return { url, ok: false, detail: "HTTP " + res.status };
+      const text = await res.text();
+      return { url, ok: true, lists: text.includes(issuer) };
+    } catch { return { url, ok: false, detail: "not reachable from the browser (site may block cross-origin reads)" }; }
+  }
+
+  function yn(v, dangerWhenTrue = true) {
+    const cls = v ? (dangerWhenTrue ? "on" : "off") : (dangerWhenTrue ? "off" : "warn");
+    return '<span class="' + cls + '">' + (v ? "Yes" : "No") + "</span>";
+  }
+
+  async function check(addr) {
+    addr = (addr || "").trim();
+    const st = $("status"), out = $("result");
+    out.hidden = true;
+    if (!CLASSIC.test(addr)) { st.textContent = "That doesn't look like an XRPL classic address (starts with r, 25–35 characters)."; return; }
+    st.textContent = "Checking " + addr + " on XRPL mainnet…";
+    try {
+      const info = await rpc("account_info", { account: addr, ledger_index: "validated", signer_lists: true });
+      if (info.error === "actNotFound") { st.innerHTML = '<span class="badge HIGH">NOT FOUND</span> This account does not exist on XRPL mainnet.'; return; }
+      if (info.error || !info.account_data) throw new Error(info.error_message || info.error || "no data");
+      const a = info.account_data;
+      const fl = Number(a.Flags || 0);
+      const on = Object.fromEntries(Object.entries(FLAGS).map(([k, v]) => [k, Boolean(fl & v)]));
+      const domainRaw = decodeDomain(a.Domain);
+      const host = domainRaw ? hostOf(domainRaw) : "";
+      const signers = info.signer_lists || a.signer_lists || [];
+      const blackholed = on.lsfDisableMaster && signers.length === 0 && (!a.RegularKey || BLACKHOLES.has(a.RegularKey));
+      const rate = Number(a.TransferRate || 0);
+      const fee = rate ? Math.round(((rate - 1e9) / 1e7) * 1e4) / 1e4 : 0;
+      let obligations = {};
+      try { const gb = await rpc("gateway_balances", { account: addr, ledger_index: "validated", strict: true }); obligations = gb.obligations || {}; } catch {}
+      const hasObl = Object.keys(obligations).length > 0;
+      const toml = await tomlCheck(host, addr);
+
+      const notes = []; let score = 0;
+      if (on.lsfGlobalFreeze) { notes.push("Global freeze is ON: this issuer's tokens cannot move right now."); score += 50; }
+      if (on.lsfAllowTrustLineClawback) { notes.push("Clawback is enabled: the issuer can take tokens back from holders."); score += 15; }
+      if (!on.lsfNoFreeze) { notes.push("The issuer can still freeze individual trust lines (common for regulated issuers such as stablecoin issuers)."); score += 3; }
+      else notes.push("NoFreeze is set: the issuer permanently gave up the ability to freeze.");
+      if (on.lsfRequireAuth) { notes.push("RequireAuth is on: holders must be authorized by the issuer."); score += 3; }
+      if (!on.lsfDefaultRipple && hasObl) { notes.push("DefaultRipple is off on an issuing account; some DEX paths and rippling can fail."); score += 10; }
+      if (fee > 0) { notes.push("Transfer fee of " + fee + "% on every transfer of this issuer's tokens."); score += fee >= 0.5 ? 10 : 3; }
+      if (!domainRaw) { notes.push("No Domain is set on-ledger, so the issuer's identity is not linked on-chain."); score += 15; }
+      else if (toml && !toml.ok) notes.push("Domain is set (" + host + "), but its xrp-ledger.toml could not be read from the browser.");
+      else if (toml && toml.ok && !toml.lists) { notes.push("The domain's xrp-ledger.toml does not list this address."); score += 15; }
+      else if (toml && toml.ok && toml.lists) notes.push("The domain's xrp-ledger.toml lists this address (identity verified both ways).");
+      if (blackholed) notes.push("Blackholed: the master key is disabled and there is no usable regular key or signer list, so these settings can never change.");
+      else if (on.lsfDisableMaster) notes.push("Master key is disabled, but a regular key or signer list can still sign.");
+      if (!hasObl) { notes.push("This account has no issued token balances outstanding, so it may not be a token issuer."); score += 5; }
+      score = Math.min(score, 100);
+      const level = score >= 50 ? "HIGH" : score >= 20 ? "MEDIUM" : "LOW";
+
+      const tomlText = !host ? "—" : !toml ? "—" : toml.ok ? (toml.lists ? "Found, lists this issuer" : "Found, does NOT list this issuer") : "Not verified (" + toml.detail + ")";
+      const cells = [
+        ["Risk level", '<span class="badge ' + level + '">' + level + "</span> · score " + score + "/100"],
+        ["Global freeze", yn(on.lsfGlobalFreeze)],
+        ["NoFreeze (gave up freezing)", yn(on.lsfNoFreeze, false)],
+        ["Clawback (lsfAllowTrustLineClawback)", yn(on.lsfAllowTrustLineClawback)],
+        ["RequireAuth", yn(on.lsfRequireAuth)],
+        ["DefaultRipple", yn(on.lsfDefaultRipple, false)],
+        ["Master key disabled", on.lsfDisableMaster ? "Yes" : "No"],
+        ["Blackholed", blackholed ? '<span class="warn">Yes</span>' : "No"],
+        ["Domain", domainRaw ? esc(domainRaw) : '<span class="warn">Not set</span>'],
+        ["xrp-ledger.toml", esc(tomlText)],
+        ["XRP balance", fmt(Number(a.Balance) / 1e6, 6) + " XRP"],
+        ["Transfer fee", fee + "%"],
+        ["Issued tokens outstanding", hasObl ? esc(Object.entries(obligations).map(([c, v]) => (/^[0-9A-F]{40}$/.test(c) ? hexName(c) : c) + ": " + fmt(v)).join(", ")) : "None"],
+        ["Validated ledger", esc(info.ledger_index ?? "")],
+      ];
+      out.innerHTML = "<h3 style='margin:14px 0 4px;word-break:break-all'>" + esc(addr) + "</h3><div class='grid'>" +
+        cells.map(([k, v]) => "<div class='kv'><div class='k'>" + k + "</div><div class='v'>" + v + "</div></div>").join("") +
+        "</div><p><b>Plain-English summary (" + level + "):</b></p><ul>" + notes.map((n) => "<li>" + esc(n) + "</li>").join("") + "</ul>";
+      out.hidden = false;
+      st.textContent = "Live result from XRPL mainnet.";
+    } catch (e) {
+      st.textContent = "Lookup failed: " + (e && e.message ? e.message : e) + ". Public RPCs can rate-limit; try again in a moment.";
+    }
+  }
+  function hexName(h) { const s = h.replace(/(00)+$/, ""); try { const t = s.match(/../g).map((x) => String.fromCharCode(parseInt(x, 16))).join(""); return /^[\x20-\x7e]+$/.test(t) ? t : h; } catch { return h; } }
+
+  $("presets").innerHTML = PRESETS.map(([n, a]) => '<button data-a="' + a + '">' + esc(n) + "</button>").join("");
+  $("presets").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { $("addr").value = b.dataset.a; check(b.dataset.a); } });
+  $("go").addEventListener("click", () => check($("addr").value));
+  $("addr").addEventListener("keydown", (e) => { if (e.key === "Enter") check($("addr").value); });
+
+  async function loadSnapshot() {
+    const meta = $("snapmeta");
+    let d = null;
+    try { const r = await fetch("./data/latest.json", { cache: "no-cache" }); if (r.ok) d = await r.json(); } catch {}
+    if (!d) { meta.textContent = "Snapshot unavailable."; return; }
+    meta.textContent = "Snapshot " + d.snapshot_date + " · validated ledger " + d.validated_ledger_index + " · " + d.counts.amm_pools + " AMM pools · " + d.counts.issuers + " issuers · XRP/USD ref " + d.xrp_usd_ref + ". Updated daily.";
+    const tb = $("pools").querySelector("tbody");
+    tb.innerHTML = d.amm_pools.map((p) => "<tr><td>" + p.rank + "</td><td>" + esc(p.pair) + "</td><td>" + esc(p.amm_account) + "</td><td>" + fmt(p.reserve_base, 4) + " " + esc(p.base_asset) + "</td><td>" + fmt(p.reserve_quote, 4) + " " + esc(p.quote_asset) + "</td><td>" + (p.tvl_usd_est == null ? "—" : "$" + fmt(p.tvl_usd_est)) + "</td><td>" + p.trading_fee_bps + "</td><td>" + (p.frozen ? "Yes" : "No") + "</td></tr>").join("");
+    $("pools").hidden = false;
+  }
+  loadSnapshot();
+  const q = new URLSearchParams(location.search).get("issuer");
+  if (q) { $("addr").value = q; check(q); }
+})();
+</script>
+</body>
+</html>
