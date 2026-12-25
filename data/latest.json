@@ -1,9 +1,9 @@
 {
   "schema": "xrpl-mainnet-dataset.snapshot.v1",
-  "snapshot_date": "2026-12-24",
-  "generated_at": "2026-12-24T17:58:19.822Z",
+  "snapshot_date": "2026-12-25",
+  "generated_at": "2026-12-25T17:59:00.930Z",
   "network": "xrpl:mainnet",
-  "validated_ledger_index": 109211342,
+  "validated_ledger_index": 109233575,
   "sources": {
     "asm_preview": "https://api.agentic-swarm-marketplace.com/xrpl/v1/preview",
     "asm_seller_quality_preview": "https://api.agentic-swarm-marketplace.com/xrpl/v1/seller-quality/preview",
@@ -11,40 +11,40 @@
       "https://xrplcluster.com"
     ]
   },
-  "xrp_usd_ref": 0.811442,
+  "xrp_usd_ref": 0.809609,
   "xrp_usd_ref_source": "XRP/RLUSD AMM pool price (RLUSD treated as $1)",
   "asset_usd_prices_est": {
-    "XRP": 0.81144167,
+    "XRP": 0.80960927,
     "RLUSD": 1,
     "USD.BS": 1,
     "USD.GH": 1,
-    "EUR.BS": 0.74202626,
-    "BTC.BS": 49454.451,
-    "ETH.BS": 1576.6457,
-    "EUR.GH": 1.0714294,
-    "SOLO": 0.0052346876,
-    "CORE": 0.0040435804
+    "EUR.BS": 0.74026546,
+    "BTC.BS": 49434.21,
+    "ETH.BS": 1571.1455,
+    "EUR.GH": 1.054986,
+    "SOLO": 0.0051112588,
+    "CORE": 0.0042578816
   },
   "asm_preview": {
     "schema": "asm.xrpl.preview.v1",
     "free": true,
-    "xrp_usd_ref": 0.8114416689271792,
+    "xrp_usd_ref": 0.8096092708146222,
     "xrp_usd_ref_source": "live",
     "top_pools": [
       {
         "rank": 1,
         "pair": "XRP/RLUSD",
-        "tvl_usd_est": 3310445.4
+        "tvl_usd_est": 3306831.7
       },
       {
         "rank": 2,
         "pair": "XRP/USD.GH",
-        "tvl_usd_est": 18890.26
+        "tvl_usd_est": 18878.5
       },
       {
         "rank": 3,
         "pair": "XRP/USD.BS",
-        "tvl_usd_est": 7215.62
+        "tvl_usd_est": 7208.92
       }
     ],
     "paid_skus": [
@@ -52,26 +52,26 @@
         "id": "xrpl-amm-pool-rankings",
         "path": "/x402/v1/xrpl/amm-pools",
         "price_usd": 0.025,
-        "price_drops": 30810,
+        "price_drops": 30880,
         "drops": "dynamic"
       },
       {
         "id": "xrpl-depth-slippage",
         "path": "/x402/v1/xrpl/depth",
         "price_usd": 0.035,
-        "price_drops": 43134,
+        "price_drops": 43231,
         "drops": "dynamic"
       },
       {
         "id": "xrpl-issuer-risk",
         "path": "/x402/v1/xrpl/issuer-risk",
         "price_usd": 0.045,
-        "price_drops": 55457,
+        "price_drops": 55583,
         "drops": "dynamic"
       }
     ],
     "disclaimer": "Read-only XRPL mainnet data computed by ASM. Information only, not investment advice.",
-    "timestamp": "2026-12-24T17:58:21Z"
+    "timestamp": "2026-12-25T17:59:02Z"
   },
   "asm_seller_quality_preview": {
     "schema": "asm.x402.seller-quality-preview.v1",
@@ -83,7 +83,7 @@
       "FAIL": "< 55, or a hard filter failed (score capped at 25)",
       "INCONCLUSIVE": "probe failed or endpoint not evaluable; score null"
     },
-    "timestamp": "2026-12-24T17:58:22Z"
+    "timestamp": "2026-12-25T17:59:02Z"
   },
   "counts": {
     "amm_pools": 21,
@@ -98,16 +98,16 @@
       "quote_asset": "RLUSD",
       "base_issuer": null,
       "quote_issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
-      "reserve_base": 2039854.203403,
-      "reserve_quote": 1655222.699177452,
+      "reserve_base": 2042239.274659,
+      "reserve_quote": 1653415.849985656,
       "trading_fee_bps": 31.5,
-      "lp_token_supply": 1537259333.535162,
+      "lp_token_supply": 1537131962.393242,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211346,
-      "tvl_usd_est": 3310445.4,
+      "ledger_index": 109233579,
+      "tvl_usd_est": 3306831.7,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.8114416689,
+      "pool_price_quote_per_base": 0.8096092708,
       "rank": 1
     },
     {
@@ -117,16 +117,16 @@
       "quote_asset": "BTC.BS",
       "base_issuer": null,
       "quote_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-      "reserve_base": 149833.345693,
-      "reserve_quote": 2.458444446638854,
+      "reserve_base": 149973.652254,
+      "reserve_quote": 2.45619499875104,
       "trading_fee_bps": 1.9,
-      "lp_token_supply": 496515.6068537438,
+      "lp_token_supply": 496515.6822948637,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 243162.04,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 242840.12,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.0000164079,
+      "pool_price_quote_per_base": 0.0000163775,
       "rank": 2
     },
     {
@@ -136,16 +136,16 @@
       "quote_asset": "SOLO",
       "base_issuer": null,
       "quote_issuer": "rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz",
-      "reserve_base": 18451.316095,
-      "reserve_quote": 2860183.455390306,
+      "reserve_base": 18254.097799,
+      "reserve_quote": 2891398.654112275,
       "trading_fee_bps": 76.6,
       "lp_token_supply": 135148326.2900872,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 29944.33,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 29557.37,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 155.0124360053,
+      "pool_price_quote_per_base": 158.3972369355,
       "rank": 3
     },
     {
@@ -155,16 +155,16 @@
       "quote_asset": "USD.GH",
       "base_issuer": null,
       "quote_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-      "reserve_base": 11309.991701,
-      "reserve_quote": 9712.862473898667,
+      "reserve_base": 11300.098829,
+      "reserve_quote": 9729.839118987584,
       "trading_fee_bps": 46.2,
       "lp_token_supply": 7629379.926300483,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 18890.26,
+      "ledger_index": 109233579,
+      "tvl_usd_est": 18878.5,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.8587859948,
+      "pool_price_quote_per_base": 0.861040179,
       "rank": 4
     },
     {
@@ -174,16 +174,16 @@
       "quote_asset": "CORE",
       "base_issuer": null,
       "quote_issuer": "rcoreNywaoz2ZCQ8Lg2EbSLnGuRBmun6D",
-      "reserve_base": 9793.754294,
-      "reserve_quote": 1965352.378375535,
+      "reserve_base": 10063.500551,
+      "reserve_quote": 1913511.026687948,
       "trading_fee_bps": 100,
       "lp_token_supply": 73161313.95528485,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 15894.12,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 16295.01,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 200.6740540325,
+      "pool_price_quote_per_base": 190.143679825,
       "rank": 5
     },
     {
@@ -193,16 +193,16 @@
       "quote_asset": "USD.BS",
       "base_issuer": null,
       "quote_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-      "reserve_base": 4456.350084,
-      "reserve_quote": 3599.55152293753,
+      "reserve_base": 4448.956327,
+      "reserve_quote": 3606.999134533695,
       "trading_fee_bps": 22,
-      "lp_token_supply": 3120746.118411659,
+      "lp_token_supply": 3120746.118457951,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 7215.62,
+      "ledger_index": 109233579,
+      "tvl_usd_est": 7208.92,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.8077353563,
+      "pool_price_quote_per_base": 0.8107517515,
       "rank": 6
     },
     {
@@ -212,16 +212,16 @@
       "quote_asset": "EUR.GH",
       "base_issuer": null,
       "quote_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-      "reserve_base": 1152.815978,
-      "reserve_quote": 873.0794144957766,
+      "reserve_base": 1145.309802,
+      "reserve_quote": 878.9248811196416,
       "trading_fee_bps": 85.4,
       "lp_token_supply": 771145.5374850406,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 1870.89,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 1854.51,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.757344998,
+      "pool_price_quote_per_base": 0.7674123452,
       "rank": 7
     },
     {
@@ -231,16 +231,16 @@
       "quote_asset": "CORE",
       "base_issuer": "rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz",
       "quote_issuer": "rcoreNywaoz2ZCQ8Lg2EbSLnGuRBmun6D",
-      "reserve_base": 29996.86056981487,
-      "reserve_quote": 38511.26716456492,
+      "reserve_base": 30775.40604364271,
+      "reserve_quote": 37545.70148782226,
       "trading_fee_bps": 84.6,
       "lp_token_supply": 20200.73753012909,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211350,
-      "tvl_usd_est": 312.75,
+      "ledger_index": 109233582,
+      "tvl_usd_est": 317.17,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 1.2838432567,
+      "pool_price_quote_per_base": 1.2199904506,
       "rank": 8
     },
     {
@@ -250,16 +250,16 @@
       "quote_asset": "EUR.BS",
       "base_issuer": null,
       "quote_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-      "reserve_base": 43.347359,
-      "reserve_quote": 47.40243752827321,
+      "reserve_base": 43.344879,
+      "reserve_quote": 47.40517814552807,
       "trading_fee_bps": 100,
       "lp_token_supply": 29446.96146957373,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 70.35,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 70.18,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 1.0935484565,
+      "pool_price_quote_per_base": 1.0936742526,
       "rank": 9
     },
     {
@@ -269,16 +269,16 @@
       "quote_asset": "EUR.GH",
       "base_issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
       "quote_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-      "reserve_base": 27.43348492787449,
-      "reserve_quote": 25.63262020638069,
+      "reserve_base": 27.37676230865833,
+      "reserve_quote": 25.68619573549422,
       "trading_fee_bps": 87.1,
       "lp_token_supply": 24.13222184808113,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211348,
-      "tvl_usd_est": 54.9,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 54.48,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.9343552332,
+      "pool_price_quote_per_base": 0.9382481188,
       "rank": 10
     },
     {
@@ -288,16 +288,16 @@
       "quote_asset": "USD.GH",
       "base_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
       "quote_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-      "reserve_base": 22.57088826682691,
-      "reserve_quote": 24.01158326258183,
+      "reserve_base": 22.61465705378767,
+      "reserve_quote": 23.96526135815152,
       "trading_fee_bps": 13.1,
       "lp_token_supply": 22.6640320651076,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211348,
+      "ledger_index": 109233581,
       "tvl_usd_est": 46.58,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 1.0638297872,
+      "pool_price_quote_per_base": 1.0597225198,
       "rank": 11
     },
     {
@@ -307,16 +307,16 @@
       "quote_asset": "ETH.BS",
       "base_issuer": null,
       "quote_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-      "reserve_base": 23.77248,
-      "reserve_quote": 0.01223482288241046,
+      "reserve_base": 23.758352,
+      "reserve_quote": 0.0122426484618194,
       "trading_fee_bps": 30.1,
       "lp_token_supply": 491.934850852,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
-      "tvl_usd_est": 38.58,
+      "ledger_index": 109233580,
+      "tvl_usd_est": 38.47,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.0005146633,
+      "pool_price_quote_per_base": 0.0005152987,
       "rank": 12
     },
     {
@@ -326,16 +326,16 @@
       "quote_asset": "USD.BS",
       "base_issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
       "quote_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
-      "reserve_base": 9.734559643932814,
-      "reserve_quote": 9.708900914437795,
+      "reserve_base": 9.712459091594633,
+      "reserve_quote": 9.73188400977782,
       "trading_fee_bps": 48.2,
       "lp_token_supply": 9.35491419441074,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
+      "ledger_index": 109233580,
       "tvl_usd_est": 19.44,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.9973641613,
+      "pool_price_quote_per_base": 1.002,
       "rank": 13
     },
     {
@@ -345,16 +345,16 @@
       "quote_asset": "CORE",
       "base_issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
       "quote_issuer": "rcoreNywaoz2ZCQ8Lg2EbSLnGuRBmun6D",
-      "reserve_base": 8.146810720262339,
-      "reserve_quote": 2016.475898738086,
+      "reserve_base": 8.397690317672533,
+      "reserve_quote": 1956.923799606958,
       "trading_fee_bps": 100,
       "lp_token_supply": 93.71205812217502,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211348,
-      "tvl_usd_est": 16.3,
+      "ledger_index": 109233581,
+      "tvl_usd_est": 16.73,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 247.51721477,
+      "pool_price_quote_per_base": 233.0311937663,
       "rank": 14
     },
     {
@@ -364,16 +364,16 @@
       "quote_asset": "USD.GH",
       "base_issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
       "quote_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-      "reserve_base": 4.642493743445878,
-      "reserve_quote": 4.909685784956291,
+      "reserve_base": 4.654830033088529,
+      "reserve_quote": 4.897833022655973,
       "trading_fee_bps": 50,
       "lp_token_supply": 4.459697682976799,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211347,
+      "ledger_index": 109233580,
       "tvl_usd_est": 9.55,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 1.0575535598,
+      "pool_price_quote_per_base": 1.0522044818,
       "rank": 15
     },
     {
@@ -383,16 +383,16 @@
       "quote_asset": "SOLO",
       "base_issuer": "rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De",
       "quote_issuer": "rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz",
-      "reserve_base": 1.975102878203885,
-      "reserve_quote": 380.9025032311049,
+      "reserve_base": 1.971592236864499,
+      "reserve_quote": 381.7126743260195,
       "trading_fee_bps": 100,
       "lp_token_supply": 18.61115263878014,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211348,
-      "tvl_usd_est": 3.97,
+      "ledger_index": 109233581,
+      "tvl_usd_est": 3.92,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 192.8519812484,
+      "pool_price_quote_per_base": 193.6062980919,
       "rank": 16
     },
     {
@@ -402,16 +402,16 @@
       "quote_asset": "CORE",
       "base_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
       "quote_issuer": "rcoreNywaoz2ZCQ8Lg2EbSLnGuRBmun6D",
-      "reserve_base": 0.04995423612299774,
-      "reserve_quote": 13.99342643906431,
+      "reserve_base": 0.05252787831621495,
+      "reserve_quote": 13.30813818122219,
       "trading_fee_bps": 5,
       "lp_token_supply": 0.8292767933567174,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211350,
+      "ledger_index": 109233582,
       "tvl_usd_est": 0.11,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 280.1249208297,
+      "pool_price_quote_per_base": 253.3538114962,
       "rank": 17
     },
     {
@@ -427,7 +427,7 @@
       "lp_token_supply": 0.041952353926836,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211348,
+      "ledger_index": 109233581,
       "tvl_usd_est": 0.07,
       "tvl_method": "both sides priced",
       "pool_price_quote_per_base": 1.3107252828,
@@ -440,16 +440,16 @@
       "quote_asset": "EUR.GH",
       "base_issuer": "rvYAfWj5gh67oV6fW32ZzP3Aw4Eubs59B",
       "quote_issuer": "rhub8VRN55s94qWKDv6jmDy1pUykJzF3wq",
-      "reserve_base": 0.03726170510202605,
-      "reserve_quote": 0.02415754920809451,
+      "reserve_base": 0.03597367446844446,
+      "reserve_quote": 0.02502250570397804,
       "trading_fee_bps": 0,
       "lp_token_supply": 0.0300000000000408,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211349,
+      "ledger_index": 109233582,
       "tvl_usd_est": 0.05,
       "tvl_method": "both sides priced",
-      "pool_price_quote_per_base": 0.6483210884,
+      "pool_price_quote_per_base": 0.6955782548,
       "rank": 19
     },
     {
@@ -465,7 +465,7 @@
       "lp_token_supply": 0.0384476490639895,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211350,
+      "ledger_index": 109233582,
       "tvl_usd_est": 0.01,
       "tvl_method": "both sides priced",
       "pool_price_quote_per_base": 216.3454878586,
@@ -484,7 +484,7 @@
       "lp_token_supply": 0.00000175916334,
       "auction_slot_held": true,
       "frozen": false,
-      "ledger_index": 109211348,
+      "ledger_index": 109233581,
       "tvl_usd_est": 0,
       "tvl_method": "both sides priced",
       "pool_price_quote_per_base": 111.845350537,
@@ -499,9 +499,9 @@
       "verified_on_ledger": true,
       "domain": "https://ripple.com/",
       "domain_host": "ripple.com",
-      "xrp_balance": 99.293359,
+      "xrp_balance": 99.290929,
       "owner_count": 19,
-      "sequence": 89926893,
+      "sequence": 89926899,
       "flags_raw": 2174353408,
       "global_freeze": false,
       "no_freeze": false,
@@ -516,7 +516,7 @@
       "blackholed": false,
       "transfer_fee_pct": 0,
       "obligations": {
-        "524C555344000000000000000000000000000000": 697155629.781538
+        "524C555344000000000000000000000000000000": 692809313.5515229
       },
       "toml": {
         "checked": true,
@@ -530,7 +530,7 @@
         "Clawback enabled: the issuer can take tokens back from holders.",
         "Issuer can still freeze trust lines (common for regulated issuers)."
       ],
-      "ledger_index": 109211342
+      "ledger_index": 109233575
     },
     {
       "key": "Bitstamp",
@@ -557,13 +557,13 @@
       "transfer_fee_pct": 0.15,
       "obligations": {
         "AUD": 8692.12477516102,
-        "BTC": 315.952067785899,
+        "BTC": 315.9516446490036,
         "CHF": 8999.899901060893,
-        "ETH": 336.8194214953806,
-        "EUR": 4960391.093597841,
+        "ETH": 336.8189834213082,
+        "EUR": 4960391.093584274,
         "GBP": 2358.979490177198,
         "JPY": 898766.5053091126,
-        "USD": 7469648.811418983
+        "USD": 7469640.383861764
       },
       "toml": {
         "checked": true,
@@ -578,7 +578,7 @@
         "Transfer fee 0.15% on every transfer.",
         "Domain set, but xrp-ledger.toml could not be fetched."
       ],
-      "ledger_index": 109211342
+      "ledger_index": 109233575
     },
     {
       "key": "GateHub",
@@ -587,7 +587,7 @@
       "verified_on_ledger": true,
       "domain": null,
       "domain_host": null,
-      "xrp_balance": 580945.659726,
+      "xrp_balance": 580952.6598,
       "owner_count": 14,
       "sequence": 3328,
       "flags_raw": 8519680,
@@ -604,8 +604,8 @@
       "blackholed": false,
       "transfer_fee_pct": 0.2,
       "obligations": {
-        "EUR": 1357356.386954289,
-        "USD": 4929175.240123093
+        "EUR": 1355863.622891923,
+        "USD": 4928056.532806462
       },
       "toml": {
         "checked": false
@@ -617,7 +617,7 @@
         "Transfer fee 0.2% on every transfer.",
         "No Domain set on-ledger."
       ],
-      "ledger_index": 109211342
+      "ledger_index": 109233575
     },
     {
       "key": "Sologenic",
@@ -643,7 +643,7 @@
       "blackholed": true,
       "transfer_fee_pct": 0.01,
       "obligations": {
-        "534F4C4F00000000000000000000000000000000": 150059875.794174
+        "534F4C4F00000000000000000000000000000000": 150059870.877482
       },
       "toml": {
         "checked": true,
@@ -659,7 +659,7 @@
         "Domain set, but xrp-ledger.toml could not be fetched.",
         "Blackholed: master key disabled with no usable regular key or signer list; settings can never change."
       ],
-      "ledger_index": 109211343
+      "ledger_index": 109233576
     },
     {
       "key": "Coreum",
@@ -685,7 +685,7 @@
       "blackholed": true,
       "transfer_fee_pct": 0,
       "obligations": {
-        "434F524500000000000000000000000000000000": 54801924.63446004
+        "434F524500000000000000000000000000000000": 54801923.32822683
       },
       "toml": {
         "checked": true,
@@ -700,7 +700,7 @@
         "Domain set, but xrp-ledger.toml could not be fetched.",
         "Blackholed: master key disabled with no usable regular key or signer list; settings can never change."
       ],
-      "ledger_index": 109211344
+      "ledger_index": 109233577
     }
   ],
   "excluded_issuers": [],
